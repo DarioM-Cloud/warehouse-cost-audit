@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Warehouse cost audit</title>
+<style>
+  :root { --text:#1b2430; --muted:#4d5a69; --border:#d6dce4; --bg:#f7f8fa; --card:#fff; }
+  body { margin:0; font-family:system-ui,"Segoe UI",Arial,sans-serif; color:var(--text);
+         background:var(--bg); line-height:1.5; }
+  main { max-width:1100px; margin:0 auto; padding:28px 16px 48px; }
+  h1 { margin:0 0 4px; } .muted { color:var(--muted); }
+  .kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:12px;
+          margin:20px 0; }
+  .kpi { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:14px; }
+  .kpi b { display:block; font-size:1.6rem; }
+  section { background:var(--card); border:1px solid var(--border); border-radius:10px;
+            padding:16px; margin-top:16px; overflow-x:auto; }
+  .chart { width:100%; min-width:640px; font-size:12px; fill:var(--text); }
+  table { border-collapse:collapse; width:100%; min-width:760px; font-size:0.92rem; }
+  th, td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--border);
+           vertical-align:top; }
+  th { color:var(--muted); font-size:0.82rem; } .num { text-align:right; white-space:nowrap; }
+  code { font-size:0.85rem; }
+  .sev { color:#fff; border-radius:999px; padding:1px 9px; font-size:0.78rem; font-weight:600; }
+  .sev-high { background:#b42318; } .sev-medium { background:#b54708; }
+  .sev-low { background:#475467; }
+  .legend span { display:inline-block; margin-right:14px; }
+  .legend i { display:inline-block; width:12px; height:12px; border-radius:3px;
+              margin-right:5px; vertical-align:-1px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Warehouse cost audit</h1>
+  <p class="muted">Snapshot 2026-06-30 · reads counted over the last 90
+  days · storage priced at $23 per TB per month</p>
+  <div class="kpis">
+    <div class="kpi"><b>3.477 TB</b>stored in 42 objects</div>
+    <div class="kpi"><b>73.1%</b>of the storage has no reader</div>
+    <div class="kpi"><b>9</b>objects with findings</div>
+    <div class="kpi"><b>$727</b>possible saving per year</div>
+  </div>
+  <section aria-labelledby="chart-h">
+    <h2 id="chart-h">Largest objects</h2>
+    <p class="legend"><span><i style="background:#b42318"></i>High</span>
+    <span><i style="background:#b54708"></i>Medium</span>
+    <span><i style="background:#475467"></i>Low</span>
+    <span><i style="background:#2e6bb0"></i>No finding</span></p>
+    <svg role="img" aria-labelledby="chart-title" viewBox="0 0 800 346" class="chart"><title id="chart-title">Largest objects by storage, coloured by their most severe finding</title><text x="322" y="22" text-anchor="end">ANALYTICS.DEV.SESSIONS_BACKFILL_V3</text><rect x="330" y="9" width="380.0" height="18" rx="3" fill="#b42318"/><text x="716.0" y="22">982.6 GB</text><text x="322" y="50" text-anchor="end">ANALYTICS.DEV.EVENTS_BACKFILL_V2</text><rect x="330" y="37" width="323.5" height="18" rx="3" fill="#b42318"/><text x="659.5" y="50">836.6 GB</text><text x="322" y="78" text-anchor="end">ANALYTICS.DEV.ORDERS_BACKFILL_V4</text><rect x="330" y="65" width="223.3" height="18" rx="3" fill="#b42318"/><text x="559.3" y="78">577.5 GB</text><text x="322" y="106" text-anchor="end">RAW.LANDING.SESSIONS</text><rect x="330" y="93" width="53.6" height="18" rx="3" fill="#b42318"/><text x="389.6" y="106">138.7 GB</text><text x="322" y="134" text-anchor="end">ANALYTICS.PROD.PRICE_HISTORY</text><rect x="330" y="121" width="48.3" height="18" rx="3" fill="#b54708"/><text x="384.3" y="134">125.0 GB</text><text x="322" y="162" text-anchor="end">RAW.LANDING.PRODUCTS</text><rect x="330" y="149" width="41.5" height="18" rx="3" fill="#2e6bb0"/><text x="377.5" y="162">107.4 GB</text><text x="322" y="190" text-anchor="end">RAW.LANDING.CUSTOMERS</text><rect x="330" y="177" width="33.4" height="18" rx="3" fill="#2e6bb0"/><text x="369.4" y="190">86.3 GB</text><text x="322" y="218" text-anchor="end">RAW.LANDING.RETURNS</text><rect x="330" y="205" width="32.8" height="18" rx="3" fill="#2e6bb0"/><text x="368.8" y="218">84.9 GB</text><text x="322" y="246" text-anchor="end">RAW.LANDING.EVENTS</text><rect x="330" y="233" width="30.7" height="18" rx="3" fill="#2e6bb0"/><text x="366.7" y="246">79.4 GB</text><text x="322" y="274" text-anchor="end">ANALYTICS.STAGING.SESSIONS_CLEAN</text><rect x="330" y="261" width="26.4" height="18" rx="3" fill="#b42318"/><text x="362.4" y="274">68.3 GB</text><text x="322" y="302" text-anchor="end">RAW.LANDING.ORDERS</text><rect x="330" y="289" width="19.9" height="18" rx="3" fill="#2e6bb0"/><text x="355.9" y="302">51.5 GB</text><text x="322" y="330" text-anchor="end">ANALYTICS.STAGING.PRODUCTS_CLEAN</text><rect x="330" y="317" width="18.9" height="18" rx="3" fill="#2e6bb0"/><text x="354.9" y="330">48.8 GB</text></svg>
+  </section>
+  <section aria-labelledby="findings-h">
+    <h2 id="findings-h">Findings</h2>
+    <p class="muted">Unused: 8 · Stale dev copy: 5 · High retention: 1 · Empty table: 2. Each object's saving is counted once in the totals.</p>
+    <table>
+      <thead><tr><th scope="col">Severity</th><th scope="col">Rule</th><th scope="col">Object</th>
+      <th scope="col" class="num">Saving</th><th scope="col">Why</th></tr></thead>
+      <tbody><tr><td><span class='sev sev-high'>high</span></td><td>Unused</td><td><code>ANALYTICS.DEV.SESSIONS_BACKFILL_V3</code></td><td class='num'>982.6 GB</td><td>No direct or downstream reads in the last 90 days; last read: never</td></tr><tr><td><span class='sev sev-high'>high</span></td><td>Unused</td><td><code>ANALYTICS.DEV.EVENTS_BACKFILL_V2</code></td><td class='num'>836.6 GB</td><td>No direct or downstream reads in the last 90 days; last read: never</td></tr><tr><td><span class='sev sev-high'>high</span></td><td>Unused</td><td><code>ANALYTICS.DEV.ORDERS_BACKFILL_V4</code></td><td class='num'>577.5 GB</td><td>No direct or downstream reads in the last 90 days; last read: never</td></tr><tr><td><span class='sev sev-high'>high</span></td><td>Unused</td><td><code>RAW.LANDING.SESSIONS</code></td><td class='num'>138.7 GB</td><td>No direct or downstream reads in the last 90 days; last read: 2026-01-24</td></tr><tr><td><span class='sev sev-high'>high</span></td><td>Unused</td><td><code>ANALYTICS.STAGING.SESSIONS_CLEAN</code></td><td class='num'>68.3 GB</td><td>No direct or downstream reads in the last 90 days; last read: 2026-01-24</td></tr><tr><td><span class='sev sev-high'>high</span></td><td>Unused</td><td><code>ANALYTICS.SANDBOX.TEST_LOAD_2024</code></td><td class='num'>1.0 MB</td><td>No direct or downstream reads in the last 90 days; last read: never</td></tr><tr><td><span class='sev sev-high'>high</span></td><td>Unused</td><td><code>ANALYTICS.SANDBOX.TMP_IMPORT</code></td><td class='num'>1.0 MB</td><td>No direct or downstream reads in the last 90 days; last read: never</td></tr><tr><td><span class='sev sev-high'>high</span></td><td>Unused</td><td><code>ANALYTICS.PROD.SESSIONS_DAILY</code></td><td class='num'>0.0 MB</td><td>No direct or downstream reads in the last 90 days; last read: 2026-01-24</td></tr><tr><td><span class='sev sev-medium'>medium</span></td><td>Stale dev copy</td><td><code>ANALYTICS.DEV.SESSIONS_BACKFILL_V3</code></td><td class='num'>982.6 GB</td><td>Development or test schema, not changed since 2025-05-21</td></tr><tr><td><span class='sev sev-medium'>medium</span></td><td>Stale dev copy</td><td><code>ANALYTICS.DEV.EVENTS_BACKFILL_V2</code></td><td class='num'>836.6 GB</td><td>Development or test schema, not changed since 2025-11-24</td></tr><tr><td><span class='sev sev-medium'>medium</span></td><td>Stale dev copy</td><td><code>ANALYTICS.DEV.ORDERS_BACKFILL_V4</code></td><td class='num'>577.5 GB</td><td>Development or test schema, not changed since 2025-11-25</td></tr><tr><td><span class='sev sev-medium'>medium</span></td><td>High retention</td><td><code>ANALYTICS.PROD.PRICE_HISTORY</code></td><td class='num'>95.0 GB</td><td>76% of the storage is time travel or fail-safe; lower the retention period</td></tr><tr><td><span class='sev sev-medium'>medium</span></td><td>Stale dev copy</td><td><code>ANALYTICS.SANDBOX.TEST_LOAD_2024</code></td><td class='num'>1.0 MB</td><td>Development or test schema, not changed since 2025-09-23</td></tr><tr><td><span class='sev sev-medium'>medium</span></td><td>Stale dev copy</td><td><code>ANALYTICS.SANDBOX.TMP_IMPORT</code></td><td class='num'>1.0 MB</td><td>Development or test schema, not changed since 2025-09-23</td></tr><tr><td><span class='sev sev-low'>low</span></td><td>Empty table</td><td><code>ANALYTICS.SANDBOX.TEST_LOAD_2024</code></td><td class='num'>1.0 MB</td><td>The table has no rows</td></tr><tr><td><span class='sev sev-low'>low</span></td><td>Empty table</td><td><code>ANALYTICS.SANDBOX.TMP_IMPORT</code></td><td class='num'>1.0 MB</td><td>The table has no rows</td></tr></tbody>
+    </table>
+  </section>
+  <p class="muted">Recommended process: pause or rename first, wait a few weeks, then drop after the
+  owner confirms.</p>
+</main>
+</body>
+</html>

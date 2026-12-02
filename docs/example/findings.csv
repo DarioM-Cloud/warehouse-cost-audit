@@ -1,0 +1,17 @@
+severity,rule,fqn,saving_bytes,detail
+high,UNUSED,ANALYTICS.DEV.SESSIONS_BACKFILL_V3,1055078908137,No direct or downstream reads in the last 90 days; last read: never
+high,UNUSED,ANALYTICS.DEV.EVENTS_BACKFILL_V2,898329443049,No direct or downstream reads in the last 90 days; last read: never
+high,UNUSED,ANALYTICS.DEV.ORDERS_BACKFILL_V4,620079597009,No direct or downstream reads in the last 90 days; last read: never
+high,UNUSED,RAW.LANDING.SESSIONS,148933266202,No direct or downstream reads in the last 90 days; last read: 2026-01-24
+high,UNUSED,ANALYTICS.STAGING.SESSIONS_CLEAN,73320899432,No direct or downstream reads in the last 90 days; last read: 2026-01-24
+high,UNUSED,ANALYTICS.SANDBOX.TEST_LOAD_2024,1073741,No direct or downstream reads in the last 90 days; last read: never
+high,UNUSED,ANALYTICS.SANDBOX.TMP_IMPORT,1073741,No direct or downstream reads in the last 90 days; last read: never
+high,UNUSED,ANALYTICS.PROD.SESSIONS_DAILY,0,No direct or downstream reads in the last 90 days; last read: 2026-01-24
+medium,STALE_DEV_COPY,ANALYTICS.DEV.SESSIONS_BACKFILL_V3,1055078908137,"Development or test schema, not changed since 2025-05-21"
+medium,STALE_DEV_COPY,ANALYTICS.DEV.EVENTS_BACKFILL_V2,898329443049,"Development or test schema, not changed since 2025-11-24"
+medium,STALE_DEV_COPY,ANALYTICS.DEV.ORDERS_BACKFILL_V4,620079597009,"Development or test schema, not changed since 2025-11-25"
+medium,HIGH_RETENTION,ANALYTICS.PROD.PRICE_HISTORY,102005473280,76% of the storage is time travel or fail-safe; lower the retention period
+medium,STALE_DEV_COPY,ANALYTICS.SANDBOX.TEST_LOAD_2024,1073741,"Development or test schema, not changed since 2025-09-23"
+medium,STALE_DEV_COPY,ANALYTICS.SANDBOX.TMP_IMPORT,1073741,"Development or test schema, not changed since 2025-09-23"
+low,EMPTY_TABLE,ANALYTICS.SANDBOX.TEST_LOAD_2024,1073741,The table has no rows
+low,EMPTY_TABLE,ANALYTICS.SANDBOX.TMP_IMPORT,1073741,The table has no rows
